@@ -1,0 +1,2970 @@
+{
+ "game_version": "3.4.0",
+ "code_version": "A",
+ "categories": [
+  {
+   "key": "General",
+   "title": "通用与玩家"
+  },
+  {
+   "key": "Entities",
+   "title": "僵尸与敌人"
+  },
+  {
+   "key": "World",
+   "title": "世界与血月"
+  },
+  {
+   "key": "Resources",
+   "title": "物资与采集"
+  },
+  {
+   "key": "Crafting",
+   "title": "制作与设施"
+  },
+  {
+   "key": "Traders",
+   "title": "商人与售货"
+  },
+  {
+   "key": "Tasks",
+   "title": "任务与挑战"
+  },
+  {
+   "key": "Misc",
+   "title": "载具与搞怪"
+  }
+ ],
+ "valuesets": {
+  "DamageValues": {
+   "kind": "float",
+   "values": [
+    0,
+    0.25,
+    0.35,
+    0.5,
+    0.65,
+    0.75,
+    0.85,
+    1,
+    1.25,
+    1.5,
+    2,
+    2.5,
+    3
+   ],
+   "labels": [
+    "无（0%）",
+    "25%",
+    "35%",
+    "50%",
+    "65%",
+    "75%",
+    "85%",
+    "100%",
+    "125%",
+    "150%",
+    "200%",
+    "250%",
+    "300%"
+   ]
+  },
+  "DamageValuesNoNone": {
+   "kind": "float",
+   "values": [
+    0.25,
+    0.35,
+    0.5,
+    0.65,
+    0.75,
+    0.85,
+    1,
+    1.25,
+    1.5,
+    2,
+    2.5,
+    3
+   ],
+   "labels": [
+    "25%",
+    "35%",
+    "50%",
+    "65%",
+    "75%",
+    "85%",
+    "100%",
+    "125%",
+    "150%",
+    "200%",
+    "250%",
+    "300%"
+   ]
+  },
+  "PlayerSpeedValues": {
+   "kind": "float",
+   "values": [
+    0,
+    0.25,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    2,
+    3
+   ],
+   "labels": [
+    "无（0%）",
+    "25%",
+    "50%",
+    "60%",
+    "70%",
+    "80%",
+    "90%",
+    "100%",
+    "110%",
+    "120%",
+    "130%",
+    "140%",
+    "150%",
+    "200%",
+    "300%"
+   ]
+  },
+  "PlayerSpeedValuesWithNone": {
+   "kind": "float",
+   "values": [
+    0.25,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    2,
+    3
+   ],
+   "labels": [
+    "25%",
+    "50%",
+    "60%",
+    "70%",
+    "80%",
+    "90%",
+    "100%",
+    "110%",
+    "120%",
+    "130%",
+    "140%",
+    "150%",
+    "200%",
+    "300%"
+   ]
+  },
+  "SpeedValues": {
+   "kind": "float",
+   "values": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.25,
+    1.5,
+    2,
+    3
+   ],
+   "labels": [
+    "无（0%）",
+    "25%",
+    "50%",
+    "75%",
+    "100%",
+    "125%",
+    "150%",
+    "200%",
+    "300%"
+   ]
+  },
+  "StaminaUsage": {
+   "kind": "float",
+   "values": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.25,
+    1.5,
+    1.75,
+    2
+   ],
+   "labels": [
+    "无（0%）",
+    "25%",
+    "50%",
+    "75%",
+    "100%",
+    "125%",
+    "150%",
+    "175%",
+    "200%"
+   ]
+  },
+  "LootAbundanceValues": {
+   "kind": "float",
+   "values": [
+    0,
+    0.25,
+    0.35,
+    0.5,
+    0.65,
+    0.75,
+    0.85,
+    1,
+    1.25,
+    1.5,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": [
+    "无（0%）",
+    "25%",
+    "35%",
+    "50%",
+    "65%",
+    "75%",
+    "85%",
+    "100%",
+    "125%",
+    "150%",
+    "200%",
+    "300%",
+    "400%",
+    "500%"
+   ]
+  },
+  "ZombieRageChance": {
+   "kind": "float",
+   "values": [
+    0,
+    0.15,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6,
+    0.75,
+    0.9,
+    1
+   ],
+   "labels": [
+    "无（0%）",
+    "15%",
+    "30%",
+    "35%",
+    "40%",
+    "50%",
+    "60%",
+    "75%",
+    "90%",
+    "100%"
+   ]
+  },
+  "ZombieSpeeds": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "labels": [
+    "行走",
+    "慢跑",
+    "奔跑",
+    "冲刺",
+    "噩梦"
+   ]
+  },
+  "AISmellMode": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": [
+    "无",
+    "行走",
+    "慢跑",
+    "奔跑",
+    "冲刺",
+    "噩梦"
+   ]
+  },
+  "JumpStrength": {
+   "kind": "float",
+   "values": [
+    0,
+    0.5,
+    1,
+    1.25,
+    1.5,
+    2,
+    3
+   ],
+   "labels": [
+    "无（0%）",
+    "50%",
+    "100%",
+    "125%",
+    "150%",
+    "200%",
+    "300%"
+   ]
+  },
+  "StaminaRegen": {
+   "kind": "float",
+   "values": [
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.25,
+    1.5,
+    2,
+    3
+   ],
+   "labels": [
+    "25%",
+    "50%",
+    "75%",
+    "100%",
+    "125%",
+    "150%",
+    "200%",
+    "300%"
+   ]
+  },
+  "XPGain": {
+   "kind": "float",
+   "values": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.25,
+    1.5,
+    1.75,
+    2,
+    3,
+    5
+   ],
+   "labels": [
+    "无（0%）",
+    "25%",
+    "50%",
+    "75%",
+    "100%",
+    "125%",
+    "150%",
+    "175%",
+    "200%",
+    "300%",
+    "500%"
+   ]
+  },
+  "JarRefund": {
+   "kind": "float",
+   "values": [
+    0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1
+   ],
+   "labels": [
+    "无（0%）",
+    "5%",
+    "10%",
+    "20%",
+    "30%",
+    "40%",
+    "50%",
+    "60%",
+    "70%",
+    "80%",
+    "90%",
+    "100%"
+   ]
+  },
+  "BarterValues": {
+   "kind": "float",
+   "values": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.25,
+    1.5,
+    1.75,
+    2,
+    3,
+    4
+   ],
+   "labels": [
+    "无（0%）",
+    "25%",
+    "50%",
+    "75%",
+    "100%",
+    "125%",
+    "150%",
+    "175%",
+    "200%",
+    "300%",
+    "400%"
+   ]
+  },
+  "DisabledLowDefaultHigh": {
+   "kind": "float",
+   "values": [
+    0,
+    0.25,
+    0.5,
+    1,
+    1.5,
+    2
+   ],
+   "labels": [
+    "禁用",
+    "很低",
+    "低",
+    "默认",
+    "高",
+    "很高"
+   ]
+  },
+  "LowDefaultHigh": {
+   "kind": "float",
+   "values": [
+    0.25,
+    0.5,
+    1,
+    1.5,
+    2
+   ],
+   "labels": [
+    "很低",
+    "低",
+    "默认",
+    "高",
+    "很高"
+   ]
+  },
+  "Encumbrance": {
+   "kind": "float",
+   "values": [
+    10,
+    1.35,
+    1,
+    0.7,
+    0.35,
+    0
+   ],
+   "labels": [
+    "禁用",
+    "低",
+    "默认",
+    "高",
+    "很高",
+    "满载"
+   ]
+  },
+  "SkillGainRate": {
+   "kind": "int",
+   "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  "PointsPer": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": [
+    "无",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ]
+  },
+  "StarterSkillPoints": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "labels": [
+    "无",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ]
+  },
+  "BloodMoonFrequency": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    14,
+    20,
+    30
+   ],
+   "labels": [
+    "禁用",
+    "1 天",
+    "2 天",
+    "3 天",
+    "4 天",
+    "5 天",
+    "6 天",
+    "7 天",
+    "8 天",
+    "9 天",
+    "10 天",
+    "14 天",
+    "20 天",
+    "30 天"
+   ]
+  },
+  "BloodMoonRange": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    10,
+    14,
+    20
+   ],
+   "labels": [
+    "0 天",
+    "1 天",
+    "2 天",
+    "3 天",
+    "4 天",
+    "7 天",
+    "10 天",
+    "14 天",
+    "20 天"
+   ]
+  },
+  "BloodMoonWarning": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2
+   ],
+   "labels": [
+    "禁用",
+    "上午",
+    "傍晚"
+   ]
+  },
+  "BloodMoonCount": {
+   "kind": "int",
+   "values": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    16,
+    24,
+    32,
+    64
+   ],
+   "labels": [
+    "4 只",
+    "6 只",
+    "8 只",
+    "10 只",
+    "12 只",
+    "16 只",
+    "24 只",
+    "32 只",
+    "64 只"
+   ]
+  },
+  "AirDrops": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "labels": [
+    "禁用",
+    "1 天",
+    "1-3 天",
+    "3 天",
+    "3-7 天",
+    "7 天",
+    "1-7 天"
+   ]
+  },
+  "AirDropRandomTime": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "labels": [
+    "无",
+    "上午",
+    "仅正午",
+    "傍晚",
+    "仅夜晚",
+    "全天",
+    "任意"
+   ]
+  },
+  "StormFrequency": {
+   "kind": "float",
+   "values": [
+    0,
+    0.5,
+    1,
+    1.5,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": [
+    "无（0%）",
+    "50%",
+    "100%",
+    "150%",
+    "200%",
+    "300%",
+    "400%",
+    "500%"
+   ]
+  },
+  "QuestPerTier": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "labels": [
+    "无",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ]
+  },
+  "QuestPerDay": {
+   "kind": "int",
+   "values": [
+    -1,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "labels": [
+    "无限制",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ]
+  },
+  "TraderArea": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2
+   ],
+   "labels": [
+    "是",
+    "可占领",
+    "不可占领"
+   ]
+  },
+  "TraderResetInterval": {
+   "kind": "int",
+   "values": [
+    -1,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    14
+   ],
+   "labels": [
+    "默认",
+    "1 天",
+    "2 天",
+    "3 天",
+    "4 天",
+    "5 天",
+    "6 天",
+    "7 天",
+    "14 天"
+   ]
+  },
+  "ItemTierOptions": {
+   "kind": "int",
+   "values": [
+    -1,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "labels": [
+    "默认",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  "DewCollectorInput": {
+   "kind": "float",
+   "values": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "labels": [
+    "无（0%）",
+    "100%",
+    "200%",
+    "300%"
+   ]
+  },
+  "ApiaryInput": {
+   "kind": "float",
+   "values": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1,
+    1.5,
+    2,
+    3
+   ],
+   "labels": [
+    "无（0%）",
+    "20%",
+    "40%",
+    "60%",
+    "80%",
+    "100%",
+    "150%",
+    "200%",
+    "300%"
+   ]
+  },
+  "CollectorOutput": {
+   "kind": "float",
+   "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": [
+    "100%",
+    "200%",
+    "300%",
+    "400%",
+    "500%"
+   ]
+  },
+  "BackpackCrafting": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "labels": [
+    "否",
+    "是",
+    "受限",
+    "仅工作台"
+   ]
+  },
+  "DeathPenalty": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "labels": [
+    "无",
+    "仅经验",
+    "受伤",
+    "永久死亡"
+   ]
+  },
+  "DropOnDeath": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "labels": [
+    "无",
+    "全部",
+    "快捷栏",
+    "背包",
+    "装备",
+    "携带物",
+    "全部删除"
+   ]
+  },
+  "DropOnQuit": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": [
+    "无",
+    "全部",
+    "快捷栏",
+    "背包",
+    "装备",
+    "携带物"
+   ]
+  },
+  "LoseItemsOnDeathType": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": [
+    "无",
+    "全部",
+    "快捷栏",
+    "背包",
+    "装备",
+    "携带物"
+   ]
+  },
+  "DegradeItemsOnDeath": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "labels": [
+    "无",
+    "耐久",
+    "最大耐久",
+    "两者"
+   ]
+  },
+  "TraderHourPresets": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "labels": [
+    "默认",
+    "上午",
+    "仅正午",
+    "傍晚",
+    "仅夜晚",
+    "仅血月关闭",
+    "常开"
+   ]
+  },
+  "YesNo": {
+   "kind": "bool",
+   "values": [
+    false,
+    true
+   ],
+   "labels": [
+    "关闭",
+    "开启"
+   ]
+  },
+  "Celebrate": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2
+   ],
+   "labels": [
+    "否",
+    "是",
+    "仅爆头"
+   ]
+  },
+  "ShowXP": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "labels": [
+    "全部",
+    "仅经验条",
+    "仅通知",
+    "无"
+   ]
+  },
+  "HeadshotMode": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2
+   ],
+   "labels": [
+    "无",
+    "仅爆头",
+    "爆头终结"
+   ]
+  },
+  "MaxEnemyType": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": [
+    "普通",
+    "强化",
+    "特殊",
+    "狂暴",
+    "辐射",
+    "精英"
+   ]
+  },
+  "MaxTechType": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "labels": [
+    "无",
+    "科技 0",
+    "科技 1",
+    "科技 2",
+    "科技 3"
+   ]
+  },
+  "LoseItemCount": {
+   "kind": "int",
+   "values": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "labels": [
+    "1-3",
+    "1-5",
+    "1-10",
+    "1-20",
+    "3-5",
+    "5-7",
+    "5-10",
+    "7-10",
+    "10-15",
+    "15-20"
+   ]
+  },
+  "DayNightLength": {
+   "kind": "int",
+   "values": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    90,
+    120
+   ],
+   "labels": [
+    "10 分钟",
+    "20 分钟",
+    "30 分钟",
+    "40 分钟",
+    "50 分钟",
+    "60 分钟",
+    "90 分钟",
+    "120 分钟"
+   ]
+  },
+  "DayLightLength": {
+   "kind": "int",
+   "values": [
+    0,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    24
+   ],
+   "labels": [
+    "常夜",
+    "4 小时",
+    "6 小时",
+    "8 小时",
+    "10 小时",
+    "12 小时",
+    "14 小时",
+    "16 小时",
+    "18 小时",
+    "20 小时",
+    "常昼"
+   ]
+  },
+  "LootRespawnDays": {
+   "kind": "int",
+   "values": [
+    -1,
+    5,
+    7,
+    10,
+    15,
+    20,
+    30,
+    40,
+    50
+   ],
+   "labels": [
+    "禁用",
+    "5 天",
+    "7 天",
+    "10 天",
+    "15 天",
+    "20 天",
+    "30 天",
+    "40 天",
+    "50 天"
+   ]
+  },
+  "MaxChunkAge": {
+   "kind": "int",
+   "values": [
+    -1,
+    1,
+    3,
+    5,
+    7,
+    10,
+    20,
+    30,
+    40,
+    50,
+    75,
+    100
+   ],
+   "labels": [
+    "禁用",
+    "1",
+    "3",
+    "5",
+    "7",
+    "10",
+    "20",
+    "30",
+    "40",
+    "50",
+    "75",
+    "100"
+   ]
+  },
+  "Gravity": {
+   "kind": "float",
+   "values": [
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1
+   ],
+   "labels": [
+    "50%",
+    "60%",
+    "70%",
+    "80%",
+    "90%",
+    "100%"
+   ]
+  },
+  "SlowToFast": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": [
+    "默认",
+    "很慢",
+    "慢",
+    "正常",
+    "快",
+    "很快"
+   ]
+  },
+  "BiomeEnemyDensity": {
+   "kind": "int",
+   "values": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": [
+    "无",
+    "默认",
+    "很低",
+    "低",
+    "中",
+    "高",
+    "很高"
+   ]
+  },
+  "SmeltingType": {
+   "kind": "bool",
+   "values": [
+    false,
+    true
+   ],
+   "labels": [
+    "关闭",
+    "开启"
+   ]
+  },
+  "RepairTypes": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "labels": [
+    "无",
+    "仅修理",
+    "仅合并",
+    "两者"
+   ]
+  },
+  "MaxDegradationAmounts": {
+   "kind": "float",
+   "values": [
+    0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25
+   ],
+   "labels": [
+    "无（0%）",
+    "5%",
+    "10%",
+    "15%",
+    "20%",
+    "25%"
+   ]
+  },
+  "CropGrowthSpeed": {
+   "kind": "float",
+   "values": [
+    1000,
+    0,
+    0.2,
+    0.5,
+    0.75,
+    1,
+    1.5,
+    2,
+    3
+   ],
+   "labels": [
+    "立即",
+    "立即",
+    "20%",
+    "50%",
+    "75%",
+    "100%",
+    "150%",
+    "200%",
+    "300%"
+   ]
+  },
+  "ZombieFeralSense": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "labels": [
+    "禁用",
+    "仅白天",
+    "仅夜晚",
+    "全天"
+   ]
+  },
+  "FullChickenStressEvent": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "labels": [
+    "无",
+    "随机",
+    "掉落小鸡",
+    "愤怒小鸡",
+    "丧尸潮",
+    "杀人鸡"
+   ]
+  },
+  "ShowLocationTypes": {
+   "kind": "int",
+   "values": [
+    0,
+    1,
+    2
+   ],
+   "labels": [
+    "否",
+    "是",
+    "仅名称"
+   ]
+  },
+  "MaxStackSize": {
+   "kind": "float",
+   "values": [
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.25,
+    1.5,
+    1.75,
+    2,
+    2.5,
+    3,
+    4,
+    5
+   ],
+   "labels": [
+    "25%",
+    "50%",
+    "75%",
+    "100%",
+    "125%",
+    "150%",
+    "175%",
+    "200%",
+    "250%",
+    "300%",
+    "400%",
+    "500%"
+   ]
+  }
+ },
+ "options": [
+  {
+   "key": "RangedDamage",
+   "index": 0,
+   "label": "远程伤害",
+   "category": "General",
+   "valueset": "DamageValues",
+   "default_index": 7,
+   "advanced": false
+  },
+  {
+   "key": "MeleeDamage",
+   "index": 1,
+   "label": "近战伤害",
+   "category": "General",
+   "valueset": "DamageValues",
+   "default_index": 7,
+   "advanced": false
+  },
+  {
+   "key": "BlockDamage",
+   "index": 2,
+   "label": "方块伤害",
+   "category": "General",
+   "valueset": "DamageValues",
+   "default_index": 7,
+   "advanced": false
+  },
+  {
+   "key": "TerrainDamage",
+   "index": 3,
+   "label": "地形伤害",
+   "category": "General",
+   "valueset": "DamageValues",
+   "default_index": 7,
+   "advanced": false
+  },
+  {
+   "key": "HeadshotMultiplier",
+   "index": 4,
+   "label": "爆头倍率",
+   "category": "General",
+   "valueset": "DamageValues",
+   "default_index": 7,
+   "advanced": false
+  },
+  {
+   "key": "IncomingDamage",
+   "index": 17,
+   "label": "受到伤害",
+   "category": "General",
+   "valueset": "DamageValues",
+   "default_index": 7,
+   "advanced": false
+  },
+  {
+   "key": "WalkSpeed",
+   "index": 6,
+   "label": "行走速度",
+   "category": "General",
+   "valueset": "PlayerSpeedValuesWithNone",
+   "default_index": 6,
+   "advanced": false
+  },
+  {
+   "key": "RunSpeed",
+   "index": 7,
+   "label": "奔跑速度",
+   "category": "General",
+   "valueset": "PlayerSpeedValues",
+   "default_index": 7,
+   "advanced": false
+  },
+  {
+   "key": "CrouchSpeed",
+   "index": 5,
+   "label": "潜行速度",
+   "category": "General",
+   "valueset": "PlayerSpeedValues",
+   "default_index": 7,
+   "advanced": false
+  },
+  {
+   "key": "CrouchRunSpeed",
+   "index": 112,
+   "label": "潜行奔跑速度",
+   "category": "General",
+   "valueset": "PlayerSpeedValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "JumpStrength",
+   "index": 8,
+   "label": "跳跃高度",
+   "category": "General",
+   "valueset": "JumpStrength",
+   "default_index": 2,
+   "advanced": false
+  },
+  {
+   "key": "StaminaRegen",
+   "index": 10,
+   "label": "耐力恢复",
+   "category": "General",
+   "valueset": "StaminaRegen",
+   "default_index": 3,
+   "advanced": false
+  },
+  {
+   "key": "StaminaUsage",
+   "index": 9,
+   "label": "耐力消耗",
+   "category": "General",
+   "valueset": "StaminaUsage",
+   "default_index": 4,
+   "advanced": false
+  },
+  {
+   "key": "XPMultiplier",
+   "index": 18,
+   "label": "经验倍率",
+   "category": "General",
+   "valueset": "XPGain",
+   "default_index": 4,
+   "advanced": false
+  },
+  {
+   "key": "ShowXP",
+   "index": 19,
+   "label": "经验显示",
+   "category": "General",
+   "valueset": "ShowXP",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "PlayerLevelBonusApplied",
+   "index": 11,
+   "label": "等级生命/耐力加成",
+   "category": "General",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "SkillGainRate",
+   "index": 116,
+   "label": "技能成长速度",
+   "category": "General",
+   "valueset": "SkillGainRate",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "SkillPointsPerLevel",
+   "index": 117,
+   "label": "技能点获取量",
+   "category": "General",
+   "valueset": "PointsPer",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "NewbieCoat",
+   "index": 15,
+   "label": "新手保护外套",
+   "category": "General",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "DeathPenalty",
+   "index": 26,
+   "label": "死亡惩罚",
+   "category": "General",
+   "valueset": "DeathPenalty",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "LoseItemsOnDeathType",
+   "index": 22,
+   "label": "死亡丢失物品类型",
+   "category": "General",
+   "valueset": "LoseItemsOnDeathType",
+   "default_index": 0,
+   "advanced": false
+  },
+  {
+   "key": "LoseItemsOnDeathCount",
+   "index": 23,
+   "label": "死亡丢失物品数量",
+   "category": "General",
+   "valueset": "LoseItemCount",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "DegradeItemsOnDeath",
+   "index": 24,
+   "label": "死亡物品耐久损失",
+   "category": "General",
+   "valueset": "DegradeItemsOnDeath",
+   "default_index": 0,
+   "advanced": false
+  },
+  {
+   "key": "DegradeAmountOnDeath",
+   "index": 25,
+   "label": "死亡耐久损失比例",
+   "category": "General",
+   "valueset": "MaxDegradationAmounts",
+   "default_index": 2,
+   "advanced": true
+  },
+  {
+   "key": "DropOnDeath",
+   "index": 27,
+   "label": "死亡掉落",
+   "category": "General",
+   "valueset": "DropOnDeath",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "DropOnQuit",
+   "index": 28,
+   "label": "退出游戏掉落",
+   "category": "General",
+   "valueset": "DropOnQuit",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "HungerMultiplier",
+   "index": 161,
+   "label": "饥饿倍率",
+   "category": "General",
+   "valueset": "StaminaUsage",
+   "default_index": 4,
+   "advanced": true
+  },
+  {
+   "key": "ThirstMultiplier",
+   "index": 162,
+   "label": "口渴倍率",
+   "category": "General",
+   "valueset": "StaminaUsage",
+   "default_index": 4,
+   "advanced": true
+  },
+  {
+   "key": "InfectionChance",
+   "index": 160,
+   "label": "感染几率",
+   "category": "General",
+   "valueset": "SpeedValues",
+   "default_index": 4,
+   "advanced": true
+  },
+  {
+   "key": "InfectionRate",
+   "index": 29,
+   "label": "感染速度",
+   "category": "General",
+   "valueset": "SpeedValues",
+   "default_index": 4,
+   "advanced": true
+  },
+  {
+   "key": "StackSizeMultiplier",
+   "index": 163,
+   "label": "堆叠上限倍率",
+   "category": "General",
+   "valueset": "MaxStackSize",
+   "default_index": 3,
+   "advanced": true
+  },
+  {
+   "key": "EncumbranceModifier",
+   "index": 20,
+   "label": "负重修正",
+   "category": "General",
+   "valueset": "Encumbrance",
+   "default_index": 2,
+   "advanced": true
+  },
+  {
+   "key": "JarRefund",
+   "index": 12,
+   "label": "空罐回收",
+   "category": "General",
+   "valueset": "JarRefund",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "EnemySpawnMode",
+   "index": 30,
+   "label": "敌人生成",
+   "category": "Entities",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "MaxEnemyTier",
+   "index": 43,
+   "label": "最高敌人等级",
+   "category": "Entities",
+   "valueset": "MaxEnemyType",
+   "default_index": 5,
+   "advanced": true
+  },
+  {
+   "key": "BiomeDayEnemyDensity",
+   "index": 46,
+   "label": "白天敌人密度",
+   "category": "Entities",
+   "valueset": "BiomeEnemyDensity",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "BiomeDayZombieRespawn",
+   "index": 44,
+   "label": "白天敌人重生",
+   "category": "Entities",
+   "valueset": "SlowToFast",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "BiomeDayAnimalDensity",
+   "index": 155,
+   "label": "白天动物密度",
+   "category": "Entities",
+   "valueset": "BiomeEnemyDensity",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "BiomeDayAnimalRespawn",
+   "index": 45,
+   "label": "白天动物重生",
+   "category": "Entities",
+   "valueset": "SlowToFast",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "BiomeNightEnemyDensity",
+   "index": 158,
+   "label": "夜晚敌人密度",
+   "category": "Entities",
+   "valueset": "BiomeEnemyDensity",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "BiomeNightZombieRespawn",
+   "index": 156,
+   "label": "夜晚敌人重生",
+   "category": "Entities",
+   "valueset": "SlowToFast",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "BiomeNightAnimalDensity",
+   "index": 159,
+   "label": "夜晚动物密度",
+   "category": "Entities",
+   "valueset": "BiomeEnemyDensity",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "BiomeNightAnimalRespawn",
+   "index": 157,
+   "label": "夜晚动物重生",
+   "category": "Entities",
+   "valueset": "SlowToFast",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "EntityDamage",
+   "index": 31,
+   "label": "敌人伤害",
+   "category": "Entities",
+   "valueset": "DamageValues",
+   "default_index": 7,
+   "advanced": false
+  },
+  {
+   "key": "EntityIncomingDamage",
+   "index": 42,
+   "label": "敌人受伤倍率",
+   "category": "Entities",
+   "valueset": "DamageValuesNoNone",
+   "default_index": 6,
+   "advanced": true
+  },
+  {
+   "key": "BlockDamageAI",
+   "index": 32,
+   "label": "敌人方块伤害",
+   "category": "Entities",
+   "valueset": "DamageValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "BlockDamageAIBM",
+   "index": 33,
+   "label": "血月方块伤害",
+   "category": "Entities",
+   "valueset": "DamageValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "HeadshotMode",
+   "index": 16,
+   "label": "爆头模式",
+   "category": "Entities",
+   "valueset": "HeadshotMode",
+   "default_index": 0,
+   "advanced": false
+  },
+  {
+   "key": "ShowHealthBars",
+   "index": 13,
+   "label": "敌人血条",
+   "category": "Entities",
+   "valueset": "YesNo",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "ShowEnemyDamage",
+   "index": 14,
+   "label": "显示敌人伤害",
+   "category": "Entities",
+   "valueset": "YesNo",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "ZombieMove",
+   "index": 34,
+   "label": "僵尸白天速度",
+   "category": "Entities",
+   "valueset": "ZombieSpeeds",
+   "default_index": 0,
+   "advanced": false
+  },
+  {
+   "key": "ZombieMoveNight",
+   "index": 35,
+   "label": "僵尸夜晚速度",
+   "category": "Entities",
+   "valueset": "ZombieSpeeds",
+   "default_index": 3,
+   "advanced": false
+  },
+  {
+   "key": "ZombieFeralMove",
+   "index": 36,
+   "label": "狂暴僵尸速度",
+   "category": "Entities",
+   "valueset": "ZombieSpeeds",
+   "default_index": 3,
+   "advanced": true
+  },
+  {
+   "key": "ZombieBMMove",
+   "index": 37,
+   "label": "血月僵尸速度",
+   "category": "Entities",
+   "valueset": "ZombieSpeeds",
+   "default_index": 3,
+   "advanced": true
+  },
+  {
+   "key": "ZombieFeralSense",
+   "index": 38,
+   "label": "僵尸感知",
+   "category": "Entities",
+   "valueset": "ZombieFeralSense",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "AISmellMode",
+   "index": 39,
+   "label": "僵尸嗅觉",
+   "category": "Entities",
+   "valueset": "AISmellMode",
+   "default_index": 3,
+   "advanced": true
+  },
+  {
+   "key": "ZombieRageChance",
+   "index": 41,
+   "label": "僵尸狂暴几率",
+   "category": "Entities",
+   "valueset": "ZombieRageChance",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "AllowZombieDigging",
+   "index": 40,
+   "label": "允许僵尸挖掘",
+   "category": "Entities",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "ZombiesEatAnimals",
+   "index": 47,
+   "label": "僵尸吃动物",
+   "category": "Entities",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "GlobalGSModifier",
+   "index": 60,
+   "label": "全局游戏阶段",
+   "category": "World",
+   "valueset": "LowDefaultHigh",
+   "default_index": 2,
+   "advanced": true
+  },
+  {
+   "key": "BiomeGSModifier",
+   "index": 61,
+   "label": "生物群系游戏阶段",
+   "category": "World",
+   "valueset": "LowDefaultHigh",
+   "default_index": 2,
+   "advanced": true
+  },
+  {
+   "key": "BiomeProgression",
+   "index": 55,
+   "label": "生物群系进度",
+   "category": "World",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "TemperatureSurvival",
+   "index": 56,
+   "label": "温度生存",
+   "category": "World",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "MaxTechType",
+   "index": 74,
+   "label": "最高科技等级",
+   "category": "World",
+   "valueset": "MaxTechType",
+   "default_index": 4,
+   "advanced": true
+  },
+  {
+   "key": "WorkstationsInTheWild",
+   "index": 73,
+   "label": "野外工作台",
+   "category": "World",
+   "valueset": "JarRefund",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "BloodMoonFrequency",
+   "index": 48,
+   "label": "血月频率",
+   "category": "World",
+   "valueset": "BloodMoonFrequency",
+   "default_index": 7,
+   "advanced": false
+  },
+  {
+   "key": "BloodMoonRange",
+   "index": 49,
+   "label": "血月时间浮动",
+   "category": "World",
+   "valueset": "BloodMoonRange",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "BloodMoonEnemyCount",
+   "index": 51,
+   "label": "血月敌人数量",
+   "category": "World",
+   "valueset": "BloodMoonCount",
+   "default_index": 2,
+   "advanced": false
+  },
+  {
+   "key": "BloodMoonWarning",
+   "index": 50,
+   "label": "血月预警",
+   "category": "World",
+   "valueset": "BloodMoonWarning",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "AirDropFrequency",
+   "index": 52,
+   "label": "空投频率",
+   "category": "World",
+   "valueset": "AirDrops",
+   "default_index": 3,
+   "advanced": false
+  },
+  {
+   "key": "AirDropRandomTime",
+   "index": 54,
+   "label": "空投时间",
+   "category": "World",
+   "valueset": "AirDropRandomTime",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "StormFreq",
+   "index": 57,
+   "label": "风暴频率",
+   "category": "World",
+   "valueset": "StormFrequency",
+   "default_index": 2,
+   "advanced": true
+  },
+  {
+   "key": "StormWarning",
+   "index": 58,
+   "label": "风暴预警",
+   "category": "World",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "HeatMapSensitivity",
+   "index": 59,
+   "label": "热度地图敏感度",
+   "category": "World",
+   "valueset": "DisabledLowDefaultHigh",
+   "default_index": 3,
+   "advanced": true
+  },
+  {
+   "key": "DayNightLength",
+   "index": 66,
+   "label": "昼夜周期长度",
+   "category": "World",
+   "valueset": "DayNightLength",
+   "default_index": 5,
+   "advanced": false
+  },
+  {
+   "key": "DayLightLength",
+   "index": 67,
+   "label": "白昼长度",
+   "category": "World",
+   "valueset": "DayLightLength",
+   "default_index": 8,
+   "advanced": false
+  },
+  {
+   "key": "AirDropMarker",
+   "index": 53,
+   "label": "空投标记",
+   "category": "World",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "AllowMap",
+   "index": 68,
+   "label": "允许地图",
+   "category": "World",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "AllowCompass",
+   "index": 69,
+   "label": "允许指南针",
+   "category": "World",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "AllowScreenMarkers",
+   "index": 70,
+   "label": "允许屏幕标记",
+   "category": "World",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "ShowLocationInfo",
+   "index": 71,
+   "label": "位置信息显示",
+   "category": "World",
+   "valueset": "ShowLocationTypes",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "ShowDayTime",
+   "index": 72,
+   "label": "显示日期时间",
+   "category": "World",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "LootMaxTier",
+   "index": 77,
+   "label": "战利品最高等级",
+   "category": "Resources",
+   "valueset": "ItemTierOptions",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "GlobalLSModifier",
+   "index": 62,
+   "label": "全局搜刮阶段",
+   "category": "Resources",
+   "valueset": "LowDefaultHigh",
+   "default_index": 2,
+   "advanced": true
+  },
+  {
+   "key": "BiomeLSModifier",
+   "index": 63,
+   "label": "生物群系搜刮阶段",
+   "category": "Resources",
+   "valueset": "LowDefaultHigh",
+   "default_index": 2,
+   "advanced": true
+  },
+  {
+   "key": "POITierLSModifier",
+   "index": 64,
+   "label": "POI 等级搜刮阶段",
+   "category": "Resources",
+   "valueset": "LowDefaultHigh",
+   "default_index": 2,
+   "advanced": true
+  },
+  {
+   "key": "LootRespawnDays",
+   "index": 75,
+   "label": "战利品重置天数",
+   "category": "Resources",
+   "valueset": "LootRespawnDays",
+   "default_index": 2,
+   "advanced": false
+  },
+  {
+   "key": "LootTimer",
+   "index": 76,
+   "label": "搜刮耗时",
+   "category": "Resources",
+   "valueset": "SpeedValues",
+   "default_index": 4,
+   "advanced": true
+  },
+  {
+   "key": "LootBagChance",
+   "index": 90,
+   "label": "战利品袋几率",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "GlobalLootCount",
+   "index": 78,
+   "label": "全局物资丰度",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": false
+  },
+  {
+   "key": "FoodLootCount",
+   "index": 79,
+   "label": "食物丰度",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "DrinkLootCount",
+   "index": 80,
+   "label": "饮水丰度",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "MedicalLootCount",
+   "index": 81,
+   "label": "医疗物资丰度",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "AmmoLootCount",
+   "index": 82,
+   "label": "弹药丰度",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "ResourceLootCount",
+   "index": 83,
+   "label": "资源丰度",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "ArmorLootCount",
+   "index": 84,
+   "label": "护甲丰度",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "MeleeLootCount",
+   "index": 85,
+   "label": "近战武器丰度",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "RangedLootCount",
+   "index": 86,
+   "label": "远程武器丰度",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "DukesLootCount",
+   "index": 87,
+   "label": "公爵币丰度",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "CraftingMagazinesLootCount",
+   "index": 88,
+   "label": "杂志丰度",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "BookLootCount",
+   "index": 111,
+   "label": "书籍丰度",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "TreasureMapChance",
+   "index": 89,
+   "label": "藏宝图几率",
+   "category": "Resources",
+   "valueset": "PlayerSpeedValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "MiningOutput",
+   "index": 101,
+   "label": "采矿产出",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "CropOutput",
+   "index": 91,
+   "label": "作物产出",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "SeedDropOutput",
+   "index": 92,
+   "label": "种子掉落",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "HarvestingOutput",
+   "index": 102,
+   "label": "采集产出",
+   "category": "Resources",
+   "valueset": "LootAbundanceValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "CropGrowthSpeed",
+   "index": 93,
+   "label": "作物生长速度",
+   "category": "Resources",
+   "valueset": "CropGrowthSpeed",
+   "default_index": 5,
+   "advanced": true
+  },
+  {
+   "key": "CraftingProgression",
+   "index": 96,
+   "label": "制作进度",
+   "category": "Crafting",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "CraftingMaxTier",
+   "index": 100,
+   "label": "制作最高等级",
+   "category": "Crafting",
+   "valueset": "ItemTierOptions",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "PointsPerMagazine",
+   "index": 115,
+   "label": "杂志点数",
+   "category": "Crafting",
+   "valueset": "PointsPer",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "BackpackCrafting",
+   "index": 94,
+   "label": "背包制作",
+   "category": "Crafting",
+   "valueset": "BackpackCrafting",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "WorkstationCrafting",
+   "index": 95,
+   "label": "工作台制作",
+   "category": "Crafting",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "SmeltingType",
+   "index": 104,
+   "label": "熔炉类型",
+   "category": "Crafting",
+   "valueset": "SmeltingType",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "CraftingTime",
+   "index": 97,
+   "label": "制作时间",
+   "category": "Crafting",
+   "valueset": "SpeedValues",
+   "default_index": 4,
+   "advanced": true
+  },
+  {
+   "key": "CraftingInput",
+   "index": 98,
+   "label": "制作投入",
+   "category": "Crafting",
+   "valueset": "SpeedValues",
+   "default_index": 4,
+   "advanced": true
+  },
+  {
+   "key": "CraftingOutput",
+   "index": 99,
+   "label": "制作产出",
+   "category": "Crafting",
+   "valueset": "StaminaRegen",
+   "default_index": 3,
+   "advanced": true
+  },
+  {
+   "key": "ScrappingOutput",
+   "index": 103,
+   "label": "拆解产出",
+   "category": "Crafting",
+   "valueset": "SpeedValues",
+   "default_index": 4,
+   "advanced": true
+  },
+  {
+   "key": "DewCollectorTime",
+   "index": 105,
+   "label": "露水收集器时间",
+   "category": "Crafting",
+   "valueset": "SpeedValues",
+   "default_index": 4,
+   "advanced": true
+  },
+  {
+   "key": "DewCollectorOutput",
+   "index": 106,
+   "label": "露水收集器产出",
+   "category": "Crafting",
+   "valueset": "CollectorOutput",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "DewCollectorInput",
+   "index": 107,
+   "label": "露水收集器投入",
+   "category": "Crafting",
+   "valueset": "DewCollectorInput",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "ApiaryTime",
+   "index": 108,
+   "label": "蜂箱时间",
+   "category": "Crafting",
+   "valueset": "SpeedValues",
+   "default_index": 4,
+   "advanced": true
+  },
+  {
+   "key": "ApiaryOutput",
+   "index": 109,
+   "label": "蜂箱产出",
+   "category": "Crafting",
+   "valueset": "CollectorOutput",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "ApiaryInput",
+   "index": 110,
+   "label": "蜂箱投入",
+   "category": "Crafting",
+   "valueset": "ApiaryInput",
+   "default_index": 5,
+   "advanced": true
+  },
+  {
+   "key": "ChickenCoopTime",
+   "index": 152,
+   "label": "鸡舍时间",
+   "category": "Crafting",
+   "valueset": "SpeedValues",
+   "default_index": 4,
+   "advanced": true
+  },
+  {
+   "key": "ChickenCoopOutput",
+   "index": 153,
+   "label": "鸡舍产出",
+   "category": "Crafting",
+   "valueset": "CollectorOutput",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "ChickenCoopInput",
+   "index": 154,
+   "label": "鸡舍投入",
+   "category": "Crafting",
+   "valueset": "ApiaryInput",
+   "default_index": 5,
+   "advanced": true
+  },
+  {
+   "key": "FullChickenStressEvent",
+   "index": 164,
+   "label": "鸡舍满员压力事件",
+   "category": "Crafting",
+   "valueset": "FullChickenStressEvent",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "ItemDegradation",
+   "index": 21,
+   "label": "物品耐久损耗",
+   "category": "Crafting",
+   "valueset": "DisabledLowDefaultHigh",
+   "default_index": 3,
+   "advanced": true
+  },
+  {
+   "key": "RepairTypes",
+   "index": 113,
+   "label": "物品修理方式",
+   "category": "Crafting",
+   "valueset": "RepairTypes",
+   "default_index": 3,
+   "advanced": true
+  },
+  {
+   "key": "MaxDegradationAmount",
+   "index": 114,
+   "label": "最大损耗比例",
+   "category": "Crafting",
+   "valueset": "MaxDegradationAmounts",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "TradersEnabled",
+   "index": 128,
+   "label": "启用交易",
+   "category": "Traders",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "VendingEnabled",
+   "index": 129,
+   "label": "启用自动售货机",
+   "category": "Traders",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "TraderHours",
+   "index": 127,
+   "label": "商人营业时间",
+   "category": "Traders",
+   "valueset": "TraderHourPresets",
+   "default_index": 0,
+   "advanced": false
+  },
+  {
+   "key": "TraderProtection",
+   "index": 132,
+   "label": "商人区域保护",
+   "category": "Traders",
+   "valueset": "TraderArea",
+   "default_index": 0,
+   "advanced": false
+  },
+  {
+   "key": "TraderDialog",
+   "index": 126,
+   "label": "交易对话",
+   "category": "Traders",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "GlobalTSModifier",
+   "index": 65,
+   "label": "全局商人阶段",
+   "category": "Traders",
+   "valueset": "LowDefaultHigh",
+   "default_index": 2,
+   "advanced": true
+  },
+  {
+   "key": "TraderMaxTier",
+   "index": 136,
+   "label": "商人最高等级",
+   "category": "Traders",
+   "valueset": "ItemTierOptions",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "TraderItemAbundance",
+   "index": 134,
+   "label": "商人商品丰度",
+   "category": "Traders",
+   "valueset": "LowDefaultHigh",
+   "default_index": 2,
+   "advanced": false
+  },
+  {
+   "key": "VendingItemAbundance",
+   "index": 138,
+   "label": "售货机商品丰度",
+   "category": "Traders",
+   "valueset": "LowDefaultHigh",
+   "default_index": 2,
+   "advanced": true
+  },
+  {
+   "key": "TraderResetInterval",
+   "index": 133,
+   "label": "商人重置周期",
+   "category": "Traders",
+   "valueset": "TraderResetInterval",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "VendingResetInterval",
+   "index": 137,
+   "label": "售货机重置周期",
+   "category": "Traders",
+   "valueset": "TraderResetInterval",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "TraderSellPrices",
+   "index": 130,
+   "label": "商人售价",
+   "category": "Traders",
+   "valueset": "BarterValues",
+   "default_index": 4,
+   "advanced": false
+  },
+  {
+   "key": "TraderBuyPrices",
+   "index": 131,
+   "label": "商人收购价",
+   "category": "Traders",
+   "valueset": "BarterValues",
+   "default_index": 4,
+   "advanced": false
+  },
+  {
+   "key": "TraderBuyLimit",
+   "index": 135,
+   "label": "商人收购上限",
+   "category": "Traders",
+   "valueset": "StarterSkillPoints",
+   "default_index": 3,
+   "advanced": true
+  },
+  {
+   "key": "ChallengesEnabled",
+   "index": 139,
+   "label": "启用挑战",
+   "category": "Tasks",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "QuestsEnabled",
+   "index": 118,
+   "label": "启用任务",
+   "category": "Tasks",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": false
+  },
+  {
+   "key": "IntroChallengesEnabled",
+   "index": 140,
+   "label": "启用引导挑战",
+   "category": "Tasks",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "IntroQuestEnabled",
+   "index": 119,
+   "label": "启用引导任务",
+   "category": "Tasks",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "TraderToTraderQuestsEnabled",
+   "index": 120,
+   "label": "商人间任务",
+   "category": "Tasks",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "BuriedQuestsEnabled",
+   "index": 124,
+   "label": "埋藏任务",
+   "category": "Tasks",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "POIQuestsEnabled",
+   "index": 125,
+   "label": "POI 任务",
+   "category": "Tasks",
+   "valueset": "YesNo",
+   "default_index": 1,
+   "advanced": true
+  },
+  {
+   "key": "QuestsPerTier",
+   "index": 122,
+   "label": "每级任务数",
+   "category": "Tasks",
+   "valueset": "QuestPerTier",
+   "default_index": 10,
+   "advanced": true
+  },
+  {
+   "key": "QuestProgressionDailyLimit",
+   "index": 123,
+   "label": "每日任务上限",
+   "category": "Tasks",
+   "valueset": "QuestPerDay",
+   "default_index": 4,
+   "advanced": true
+  },
+  {
+   "key": "StarterSkillPoints",
+   "index": 121,
+   "label": "初始技能点",
+   "category": "Tasks",
+   "valueset": "StarterSkillPoints",
+   "default_index": 4,
+   "advanced": true
+  },
+  {
+   "key": "VehicleFuelUsage",
+   "index": 141,
+   "label": "载具油耗",
+   "category": "Misc",
+   "valueset": "DamageValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "VehicleEntityDamage",
+   "index": 142,
+   "label": "载具对敌伤害",
+   "category": "Misc",
+   "valueset": "DamageValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "VehicleBlockDamage",
+   "index": 143,
+   "label": "载具对方块伤害",
+   "category": "Misc",
+   "valueset": "DamageValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "VehicleSelfDamage",
+   "index": 144,
+   "label": "载具自身伤害",
+   "category": "Misc",
+   "valueset": "DamageValues",
+   "default_index": 7,
+   "advanced": true
+  },
+  {
+   "key": "ElectricalOutput",
+   "index": 145,
+   "label": "电力输出",
+   "category": "Misc",
+   "valueset": "StaminaRegen",
+   "default_index": 3,
+   "advanced": true
+  },
+  {
+   "key": "SillyCelebrate",
+   "index": 146,
+   "label": "击杀庆祝",
+   "category": "Misc",
+   "valueset": "Celebrate",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "SillyBigHeads",
+   "index": 147,
+   "label": "大头模式",
+   "category": "Misc",
+   "valueset": "YesNo",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "SillyTinyZombies",
+   "index": 148,
+   "label": "迷你僵尸",
+   "category": "Misc",
+   "valueset": "YesNo",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "SillyLowGravity",
+   "index": 150,
+   "label": "重力",
+   "category": "Misc",
+   "valueset": "Gravity",
+   "default_index": 5,
+   "advanced": true
+  },
+  {
+   "key": "SillySounds",
+   "index": 149,
+   "label": "搞怪音效",
+   "category": "Misc",
+   "valueset": "YesNo",
+   "default_index": 0,
+   "advanced": true
+  },
+  {
+   "key": "SillyBlackandWhite",
+   "index": 151,
+   "label": "黑白画面",
+   "category": "Misc",
+   "valueset": "YesNo",
+   "default_index": 0,
+   "advanced": false
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+# 7dtd-admin 配置示例
+# 复制为 config.yaml 后按需修改，或用环境变量 SEVEN_DAYS_ADMIN_* 覆盖。
+# 优先级：命令行参数 > 环境变量 > 本文件 > 内置默认值。
+
+# 面板监听地址。默认只监听本机，公网访问请用 Nginx/Caddy 反代并启用 HTTPS。
+listen: 127.0.0.1:8080
+
+# 首次启动的超级管理员。仅在数据库里一个账号都没有时创建，之后修改本段不影响已有账号。
+# 留空即使用内置默认值 admin / admin，首次登录后必须立即修改密码。
+# 若要自定义，密码至少 6 位；也可以把密码写进 passwordFile 指向的文件。
+bootstrap:
+  username: admin
+  password: ""
+  passwordFile: ""
+
+# 数据目录：SQLite、日志、备份、面板自管的 SteamCMD 都放在这里。
+dataDir: ./data
+
+# 反代后的外部访问地址，用于生成 Cookie 的 Secure 属性与邮件/公告里的链接。
+publicBaseURL: ""
+
+# 是否信任 X-Forwarded-For。仅当面板确实在反代后面时开启。
+trustProxy: false
+
+logLevel: info
+
+session:
+  cookieName: sid
+  # 普通登录有效期
+  ttl: 168h
+  # 勾选「记住我」后的有效期
+  rememberTTL: 720h
+  # 走 HTTPS 时置 true（publicBaseURL 为 https 时会自动开启）
+  secure: false
+
+lifecycle:
+  # 面板退出时是否停止游戏。默认 false：面板崩溃/升级不应该导致停服。
+  stopGameOnExit: false
+  autoStartOnPanelBoot: false
+
+driver:
+  # 当前仅支持 native（直接托管游戏进程）
+  kind: native
+  native:
+    # 七日杀服务端安装目录。留空默认使用 <dataDir>/server（如 data\server），
+    # 面板会把游戏服务端装到这里；想装到别处再填，Windows 例：D:\7dtd
+    installDir: ""
+    # 存档根目录。留空则用系统默认：
+    #   Linux   ~/.local/share/7DaysToDie
+    #   Windows %APPDATA%\7DaysToDie
+    userDataDir: ""
+    # 服务端可执行文件。留空则自动选择 7DaysToDieServer.x86_64 / .exe
+    executable: ""
+    extraArgs: []
+
+telnet:
+  addr: 127.0.0.1:8081
+  # 与 serverconfig.xml 中的 TelnetPassword 保持一致
+  password: ""
+  # 也可以把密码放在文件里，避免出现在进程环境变量中
+  passwordFile: ""
+  dialTimeout: 5s
+  commandTimeout: 10s
+
+steamcmd:
+  # 留空则自动检测：配置值 → PATH → 常见目录 → dataDir/steamcmd
+  path: ""
+  # 允许面板下载安装 SteamCMD 到 dataDir/steamcmd
+  autoInstall: true
+  # 内网镜像可覆盖官方下载地址
+  downloadMirror: ""
+  appID: "294420"
+  # 空 = 正式版；latest_experimental = 实验分支
+  branch: ""
+  autoUpdate: false
+  updateCron: "0 5 * * *"
+  backupBeforeUpdate: true
+
+backup:
+  # 留空则为 dataDir/backups
+  dir: ""
+  keep: 14
+  schedule: "0 4 * * *"
+  stopBeforeBackup: false
+  # saveworld 之后等待写盘的秒数
+  saveWaitSeconds: 20
+
+health:
+  enabled: true
+  interval: 15s
+  autoRestart: true
+  maxRestartAttempts: 3
+  restartBackoff: 30s
+  # 从启动到就绪的最长等待，首次生成地图需要更久
+  startTimeout: 180s
+  shutdownTimeout: 60s
+
+log:
+  ringSize: 5000
+  fileEnabled: true
+  retainDays: 7

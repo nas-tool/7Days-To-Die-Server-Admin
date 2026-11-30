@@ -1,0 +1,58 @@
+{
+  "version": "2.0",
+  "presets": [
+    {
+      "key": "pve-casual",
+      "label": "PVE 休闲（8 人）",
+      "description": "关闭玩家互伤，服务器公开可见，死亡不掉落。适合朋友一起盖房子。",
+      "changes": {
+        "ServerMaxPlayerCount": "8",
+        "ServerVisibility": "2",
+        "PlayerKillingMode": "0"
+      },
+      "sandbox": {
+        "DropOnDeath": 0
+      }
+    },
+    {
+      "key": "pvp-arena",
+      "label": "PVP 对抗（16 人）",
+      "description": "允许玩家互伤，公开可见，领地范围收紧到 41 格，死亡丢失背包。",
+      "changes": {
+        "ServerMaxPlayerCount": "16",
+        "ServerVisibility": "2",
+        "PlayerKillingMode": "3",
+        "LandClaimSize": "41"
+      },
+      "sandbox": {
+        "DropOnDeath": 3
+      }
+    },
+    {
+      "key": "high-rate",
+      "label": "高倍率速通",
+      "description": "经验与全局物资 200%，血月三天一次，空投每天都有。",
+      "changes": {},
+      "sandbox": {
+        "XPMultiplier": 8,
+        "GlobalLootCount": 10,
+        "BloodMoonFrequency": 3,
+        "AirDropFrequency": 1
+      }
+    },
+    {
+      "key": "hardcore",
+      "label": "硬核生存",
+      "description": "经验与物资减半，受伤 150%、输出 50%，死亡掉落全部。",
+      "changes": {},
+      "sandbox": {
+        "XPMultiplier": 2,
+        "GlobalLootCount": 3,
+        "RangedDamage": 3,
+        "MeleeDamage": 3,
+        "IncomingDamage": 9,
+        "DropOnDeath": 1
+      }
+    }
+  ]
+}

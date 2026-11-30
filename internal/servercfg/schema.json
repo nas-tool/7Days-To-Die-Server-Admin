@@ -1,0 +1,899 @@
+{
+ "version": "3.4",
+ "groups": [
+  {
+   "key": "basic",
+   "title": "基础信息",
+   "description": "服务器在浏览器里显示的名称、描述和地区语言。",
+   "collapsed": false
+  },
+  {
+   "key": "network",
+   "title": "网络与端口",
+   "description": "监听端口、人数上限、可见性和网络协议。",
+   "collapsed": false
+  },
+  {
+   "key": "console",
+   "title": "远程控制",
+   "description": "Telnet 与面板联动所需的控制通道。",
+   "collapsed": false
+  },
+  {
+   "key": "world",
+   "title": "世界与存档",
+   "description": "地图、存档名、存档目录与区块保留策略。",
+   "collapsed": false
+  },
+  {
+   "key": "gameplay",
+   "title": "玩法与难度",
+   "description": "V3.x 起玩法选项合并进 SandboxCode，由专用编辑器维护。",
+   "collapsed": false
+  },
+  {
+   "key": "player",
+   "title": "玩家与出生",
+   "description": "出生保护、复活、镜头和玩家互伤规则。",
+   "collapsed": false
+  },
+  {
+   "key": "claim",
+   "title": "领地与动态网格",
+   "description": "领地石保护范围、衰减方式和动态网格。",
+   "collapsed": true
+  },
+  {
+   "key": "zombie",
+   "title": "僵尸与性能",
+   "description": "全局僵尸/动物上限与画面距离，直接影响内存和帧率。",
+   "collapsed": false
+  },
+  {
+   "key": "permission",
+   "title": "权限与安全",
+   "description": "反作弊、跨平台、命令日志和 Twitch 集成。",
+   "collapsed": true
+  }
+ ],
+ "fields": [
+  {
+   "key": "ServerName",
+   "group": "basic",
+   "label": "服务器名称",
+   "type": "string",
+   "description": "显示在服务器列表里的名字，建议 30 字以内。",
+   "restart_required": true,
+   "advanced": false,
+   "max_length": 64
+  },
+  {
+   "key": "ServerDescription",
+   "group": "basic",
+   "label": "服务器描述",
+   "type": "string",
+   "description": "服务器列表里展示的简介。",
+   "restart_required": true,
+   "advanced": false,
+   "max_length": 256
+  },
+  {
+   "key": "ServerWebsiteURL",
+   "group": "basic",
+   "label": "网站链接",
+   "type": "string",
+   "description": "服务器列表里展示的可点击网址，可留空。",
+   "restart_required": true,
+   "advanced": true,
+   "max_length": 128
+  },
+  {
+   "key": "ServerPassword",
+   "group": "basic",
+   "label": "进服密码",
+   "type": "password",
+   "description": "留空表示任何人都能加入。",
+   "restart_required": true,
+   "advanced": false,
+   "max_length": 64
+  },
+  {
+   "key": "ServerLoginConfirmationText",
+   "group": "basic",
+   "label": "进服确认文本",
+   "type": "string",
+   "description": "填写后玩家加入时会看到该提示并要求确认。",
+   "restart_required": true,
+   "advanced": false,
+   "max_length": 512
+  },
+  {
+   "key": "Region",
+   "group": "basic",
+   "label": "服务器地区",
+   "type": "enum",
+   "description": "影响服务器列表的匹配和延迟估计。",
+   "restart_required": true,
+   "advanced": false,
+   "options": [
+    {
+     "value": "NorthAmericaEast",
+     "label": "北美东部"
+    },
+    {
+     "value": "NorthAmericaWest",
+     "label": "北美西部"
+    },
+    {
+     "value": "CentralAmerica",
+     "label": "中美"
+    },
+    {
+     "value": "SouthAmerica",
+     "label": "南美"
+    },
+    {
+     "value": "Europe",
+     "label": "欧洲"
+    },
+    {
+     "value": "Russia",
+     "label": "俄罗斯"
+    },
+    {
+     "value": "Asia",
+     "label": "亚洲"
+    },
+    {
+     "value": "MiddleEast",
+     "label": "中东"
+    },
+    {
+     "value": "Africa",
+     "label": "非洲"
+    },
+    {
+     "value": "Oceania",
+     "label": "大洋洲"
+    }
+   ]
+  },
+  {
+   "key": "Language",
+   "group": "basic",
+   "label": "主要语言",
+   "type": "string",
+   "description": "用语言的英文名，例如 English、German、Chinese。",
+   "restart_required": true,
+   "advanced": false,
+   "max_length": 32
+  },
+  {
+   "key": "ServerPort",
+   "group": "network",
+   "label": "游戏端口",
+   "type": "number",
+   "description": "建议 26900-26905 或 27015-27020，局域网才能自动发现。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 1024,
+   "max": 65535
+  },
+  {
+   "key": "ServerVisibility",
+   "group": "network",
+   "label": "服务器可见性",
+   "type": "enum",
+   "description": "专用服务器没有好友关系，设为「仅好友」时只能手动输入 IP 加入。",
+   "restart_required": true,
+   "advanced": false,
+   "options": [
+    {
+     "value": "2",
+     "label": "公开"
+    },
+    {
+     "value": "1",
+     "label": "仅好友"
+    },
+    {
+     "value": "0",
+     "label": "不列出"
+    }
+   ]
+  },
+  {
+   "key": "ServerDisabledNetworkProtocols",
+   "group": "network",
+   "label": "禁用网络协议",
+   "type": "string",
+   "description": "逗号分隔，可选 LiteNetLib、SteamNetworking。直连或已做端口转发时建议禁用 SteamNetworking。",
+   "restart_required": true,
+   "advanced": true,
+   "max_length": 64
+  },
+  {
+   "key": "ServerMaxWorldTransferSpeedKiBs",
+   "group": "network",
+   "label": "世界传输限速",
+   "type": "number",
+   "description": "新玩家首次连接下载世界的上限，单位 kiB/s，实际上限约 1300。",
+   "restart_required": true,
+   "advanced": true,
+   "min": 128,
+   "max": 1300
+  },
+  {
+   "key": "ServerMaxPlayerCount",
+   "group": "network",
+   "label": "最大玩家数",
+   "type": "number",
+   "description": "同时在线人数上限。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 1,
+   "max": 64
+  },
+  {
+   "key": "ServerReservedSlots",
+   "group": "network",
+   "label": "保留席位",
+   "type": "number",
+   "description": "从总人数里划出的保留位，只有达到指定权限等级的玩家能用。",
+   "restart_required": true,
+   "advanced": true,
+   "min": 0,
+   "max": 64
+  },
+  {
+   "key": "ServerReservedSlotsPermission",
+   "group": "network",
+   "label": "保留席权限",
+   "type": "number",
+   "description": "使用保留席位所需的权限等级。",
+   "restart_required": true,
+   "advanced": true,
+   "min": 0,
+   "max": 1000
+  },
+  {
+   "key": "ServerAdminSlots",
+   "group": "network",
+   "label": "管理员席位",
+   "type": "number",
+   "description": "满员后仍允许管理员进入的额外席位。",
+   "restart_required": true,
+   "advanced": true,
+   "min": 0,
+   "max": 64
+  },
+  {
+   "key": "ServerAdminSlotsPermission",
+   "group": "network",
+   "label": "管理员席权限",
+   "type": "number",
+   "description": "使用管理员席位所需的权限等级。",
+   "restart_required": true,
+   "advanced": true,
+   "min": 0,
+   "max": 1000
+  },
+  {
+   "key": "WebDashboardEnabled",
+   "group": "network",
+   "label": "启用官方网页面板",
+   "type": "bool",
+   "description": "开启游戏自带的 Web 面板，与本站面板无关。",
+   "restart_required": true,
+   "advanced": false
+  },
+  {
+   "key": "WebDashboardPort",
+   "group": "network",
+   "label": "官方面板端口",
+   "type": "number",
+   "description": "游戏自带网页面板的端口。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 1024,
+   "max": 65535
+  },
+  {
+   "key": "WebDashboardUrl",
+   "group": "network",
+   "label": "官方面板外部地址",
+   "type": "string",
+   "description": "官方面板走反向代理时填写完整地址，否则留空。",
+   "restart_required": true,
+   "advanced": true,
+   "max_length": 256
+  },
+  {
+   "key": "EnableMapRendering",
+   "group": "network",
+   "label": "地图渲染",
+   "type": "bool",
+   "description": "探索时把地图渲染成瓦片图，官方网页面板和部分地图工具依赖它。",
+   "restart_required": true,
+   "advanced": false
+  },
+  {
+   "key": "TelnetEnabled",
+   "group": "console",
+   "label": "启用 Telnet",
+   "type": "bool",
+   "description": "面板的开服、存档、玩家管理和健康检查都依赖 Telnet；关闭后面板只能看日志。",
+   "restart_required": true,
+   "advanced": false
+  },
+  {
+   "key": "TelnetPort",
+   "group": "console",
+   "label": "Telnet 端口",
+   "type": "number",
+   "description": "与游戏端口不能相同。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 1024,
+   "max": 65535
+  },
+  {
+   "key": "TelnetPassword",
+   "group": "console",
+   "label": "Telnet 密码",
+   "type": "password",
+   "description": "留空时游戏只监听 127.0.0.1。面板开服前会自动补一个至少 8 位的密码。",
+   "restart_required": true,
+   "advanced": false,
+   "max_length": 64
+  },
+  {
+   "key": "TelnetFailedLoginLimit",
+   "group": "console",
+   "label": "Telnet 失败次数上限",
+   "type": "number",
+   "description": "同一客户端连续输错多少次密码后被封禁。",
+   "restart_required": true,
+   "advanced": true,
+   "min": 0,
+   "max": 100
+  },
+  {
+   "key": "TelnetFailedLoginsBlocktime",
+   "group": "console",
+   "label": "Telnet 封禁时长",
+   "type": "number",
+   "description": "封禁持续多少秒。",
+   "restart_required": true,
+   "advanced": true,
+   "min": 0,
+   "max": 3600
+  },
+  {
+   "key": "TerminalWindowEnabled",
+   "group": "console",
+   "label": "显示终端窗口",
+   "type": "bool",
+   "description": "仅 Windows 有效，服务端会额外弹出一个日志/命令窗口。",
+   "restart_required": true,
+   "advanced": true
+  },
+  {
+   "key": "AdminFileName",
+   "group": "console",
+   "label": "管理员文件名",
+   "type": "string",
+   "description": "相对于存档目录下 Saves 的位置，由游戏写入，面板只读。",
+   "restart_required": true,
+   "advanced": true,
+   "max_length": 64
+  },
+  {
+   "key": "GameWorld",
+   "group": "world",
+   "label": "世界名称",
+   "type": "string",
+   "description": "填 RWG 表示随机生成，或填 Worlds 目录里已有的世界名，例如 Navezgane。",
+   "restart_required": true,
+   "advanced": false,
+   "max_length": 64
+  },
+  {
+   "key": "WorldGenSeed",
+   "group": "world",
+   "label": "随机世界种子",
+   "type": "string",
+   "description": "仅 GameWorld=RWG 时生效；同名世界已存在会直接加载。",
+   "restart_required": true,
+   "advanced": false,
+   "max_length": 64
+  },
+  {
+   "key": "WorldGenSize",
+   "group": "world",
+   "label": "随机世界尺寸",
+   "type": "number",
+   "description": "官方支持 6144-10240，且必须是 2048 的倍数。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 6144,
+   "max": 10240,
+   "multiple_of": 2048
+  },
+  {
+   "key": "GameName",
+   "group": "world",
+   "label": "存档名",
+   "type": "string",
+   "description": "只允许字母、数字、下划线、点、横线和空格；决定存档目录名。",
+   "restart_required": true,
+   "advanced": false,
+   "max_length": 64
+  },
+  {
+   "key": "GameMode",
+   "group": "world",
+   "label": "游戏模式",
+   "type": "string",
+   "description": "当前版本只有 GameModeSurvival。",
+   "restart_required": true,
+   "advanced": true,
+   "max_length": 32
+  },
+  {
+   "key": "UserDataFolder",
+   "group": "world",
+   "label": "存档根目录",
+   "type": "path",
+   "description": "留空则用系统默认目录。面板据此推导 Saves 路径。",
+   "restart_required": true,
+   "advanced": false
+  },
+  {
+   "key": "MaxChunkAge",
+   "group": "world",
+   "label": "区块保留天数",
+   "type": "number",
+   "description": "区块多少游戏日后未被访问就重置，-1 表示永不重置。",
+   "restart_required": true,
+   "advanced": false,
+   "min": -1,
+   "max": 10000
+  },
+  {
+   "key": "SaveDataLimit",
+   "group": "world",
+   "label": "存档容量上限",
+   "type": "number",
+   "description": "每个存档允许占用的磁盘空间（MB），负数表示不限制。",
+   "restart_required": true,
+   "advanced": false,
+   "min": -1,
+   "max": 1048576
+  },
+  {
+   "key": "PersistentPlayerProfiles",
+   "group": "world",
+   "label": "固定玩家档案",
+   "type": "bool",
+   "description": "开启后玩家只能用上次加入时的档案。",
+   "restart_required": true,
+   "advanced": true
+  },
+  {
+   "key": "MaxUncoveredMapChunksPerPlayer",
+   "group": "world",
+   "label": "地图可探索区块",
+   "type": "number",
+   "description": "每名玩家能点亮的区块上限，131072 约等于 32 平方公里。",
+   "restart_required": true,
+   "advanced": true,
+   "min": 0,
+   "max": 1048576
+  },
+  {
+   "key": "SandboxCode",
+   "group": "gameplay",
+   "label": "玩法与难度（沙盒代码）",
+   "type": "sandbox",
+   "description": "难度、经验、物资、血月、僵尸等 165 项玩法设置都编码在这串代码里，请在下方「玩法沙盒」中修改，不要直接手改字母。",
+   "restart_required": true,
+   "advanced": false
+  },
+  {
+   "key": "PlayerSafeZoneLevel",
+   "group": "player",
+   "label": "出生安全区等级",
+   "type": "number",
+   "description": "玩家等级不高于该值时，出生点周围不会刷敌人。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 1,
+   "max": 300
+  },
+  {
+   "key": "PlayerSafeZoneHours",
+   "group": "player",
+   "label": "安全区时长",
+   "type": "number",
+   "description": "安全区维持多少游戏小时。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 0,
+   "max": 24
+  },
+  {
+   "key": "BuildCreate",
+   "group": "player",
+   "label": "创造模式",
+   "type": "bool",
+   "description": "开启后等同于作弊模式，玩家可飞行和无限资源。",
+   "restart_required": true,
+   "advanced": false
+  },
+  {
+   "key": "BedrollDeadZoneSize",
+   "group": "player",
+   "label": "睡袋安全区半径",
+   "type": "number",
+   "description": "睡袋周围不刷僵尸的范围（方块数，实际为半径）。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 0,
+   "max": 100
+  },
+  {
+   "key": "BedrollExpiryTime",
+   "group": "player",
+   "label": "睡袋有效期",
+   "type": "number",
+   "description": "主人离线多少现实日后睡袋失效。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 0,
+   "max": 3650
+  },
+  {
+   "key": "AllowSpawnNearFriend",
+   "group": "player",
+   "label": "好友附近出生",
+   "type": "enum",
+   "description": "新玩家首次进服能否选择在好友附近出生。",
+   "restart_required": true,
+   "advanced": false,
+   "options": [
+    {
+     "value": "0",
+     "label": "禁用"
+    },
+    {
+     "value": "1",
+     "label": "总是允许"
+    },
+    {
+     "value": "2",
+     "label": "仅森林群系的好友"
+    }
+   ]
+  },
+  {
+   "key": "CameraRestrictionMode",
+   "group": "player",
+   "label": "镜头限制",
+   "type": "enum",
+   "description": "限制玩家可用的视角模式。",
+   "restart_required": true,
+   "advanced": false,
+   "options": [
+    {
+     "value": "0",
+     "label": "不限制"
+    },
+    {
+     "value": "1",
+     "label": "仅第一人称"
+    },
+    {
+     "value": "2",
+     "label": "仅第三人称"
+    }
+   ]
+  },
+  {
+   "key": "PartySharedKillRange",
+   "group": "player",
+   "label": "队伍共享距离",
+   "type": "number",
+   "description": "在此距离内才能获得队友击杀的经验和任务进度。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 0,
+   "max": 1000
+  },
+  {
+   "key": "PlayerKillingMode",
+   "group": "player",
+   "label": "玩家互伤",
+   "type": "enum",
+   "description": "控制玩家之间能否互相伤害。",
+   "restart_required": true,
+   "advanced": false,
+   "options": [
+    {
+     "value": "0",
+     "label": "禁止互伤"
+    },
+    {
+     "value": "1",
+     "label": "仅可击杀盟友"
+    },
+    {
+     "value": "2",
+     "label": "仅可击杀陌生人"
+    },
+    {
+     "value": "3",
+     "label": "无限制"
+    }
+   ]
+  },
+  {
+   "key": "LandClaimCount",
+   "group": "player",
+   "label": "领地石数量",
+   "type": "number",
+   "description": "每名玩家可放置的领地石上限。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 0,
+   "max": 100
+  },
+  {
+   "key": "LandClaimSize",
+   "group": "player",
+   "label": "领地石范围",
+   "type": "number",
+   "description": "单块领地保护的边长（方块数）。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 1,
+   "max": 200
+  },
+  {
+   "key": "LandClaimDeadZone",
+   "group": "claim",
+   "label": "领地最小间距",
+   "type": "number",
+   "description": "两块领地石之间必须间隔的方块数，好友之间不受限。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 0,
+   "max": 200
+  },
+  {
+   "key": "LandClaimExpiryTime",
+   "group": "claim",
+   "label": "领地过期天数",
+   "type": "number",
+   "description": "玩家离线多少现实日后领地失效。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 0,
+   "max": 365
+  },
+  {
+   "key": "LandClaimDecayMode",
+   "group": "claim",
+   "label": "领地衰减方式",
+   "type": "enum",
+   "description": "离线玩家的领地保护强度如何随时间衰减。",
+   "restart_required": true,
+   "advanced": false,
+   "options": [
+    {
+     "value": "0",
+     "label": "慢速（线性）"
+    },
+    {
+     "value": "1",
+     "label": "快速（指数）"
+    },
+    {
+     "value": "2",
+     "label": "无衰减"
+    }
+   ]
+  },
+  {
+   "key": "LandClaimOnlineDurabilityModifier",
+   "group": "claim",
+   "label": "在线领地硬度",
+   "type": "number",
+   "description": "玩家在线时领地内方块硬度倍率，0 表示无法破坏。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 0,
+   "max": 1000
+  },
+  {
+   "key": "LandClaimOfflineDurabilityModifier",
+   "group": "claim",
+   "label": "离线领地硬度",
+   "type": "number",
+   "description": "玩家离线时领地内方块硬度倍率，0 表示无法破坏。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 0,
+   "max": 1000
+  },
+  {
+   "key": "LandClaimOfflineDelay",
+   "group": "claim",
+   "label": "离线切换延迟",
+   "type": "number",
+   "description": "玩家下线多少分钟后，领地硬度从在线切换为离线。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 0,
+   "max": 1440
+  },
+  {
+   "key": "DynamicMeshEnabled",
+   "group": "claim",
+   "label": "启用动态网格",
+   "type": "bool",
+   "description": "按需生成玩家附近的精细网格，关闭可省内存但远处建筑会变粗糙。",
+   "restart_required": true,
+   "advanced": false
+  },
+  {
+   "key": "DynamicMeshLandClaimOnly",
+   "group": "claim",
+   "label": "动态网格仅限领地",
+   "type": "bool",
+   "description": "只在领地石范围内启用动态网格。",
+   "restart_required": true,
+   "advanced": true
+  },
+  {
+   "key": "DynamicMeshLandClaimBuffer",
+   "group": "claim",
+   "label": "动态网格缓冲半径",
+   "type": "number",
+   "description": "领地周围额外启用动态网格的区块半径。",
+   "restart_required": true,
+   "advanced": true,
+   "min": 0,
+   "max": 32
+  },
+  {
+   "key": "DynamicMeshMaxItemCache",
+   "group": "claim",
+   "label": "动态网格并发数",
+   "type": "number",
+   "description": "同时处理的物品数，越大越吃内存。",
+   "restart_required": true,
+   "advanced": true,
+   "min": 1,
+   "max": 32
+  },
+  {
+   "key": "MaxSpawnedZombies",
+   "group": "zombie",
+   "label": "全局僵尸上限",
+   "type": "number",
+   "description": "整个世界同时存在的僵尸数，血月会按约 1.9 倍缩放，调高非常吃性能。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 1,
+   "max": 500
+  },
+  {
+   "key": "MaxSpawnedAnimals",
+   "group": "zombie",
+   "label": "全局动物上限",
+   "type": "number",
+   "description": "整个世界同时存在的动物数，玩家分散时可以适当提高。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 0,
+   "max": 500
+  },
+  {
+   "key": "ServerMaxAllowedViewDistance",
+   "group": "zombie",
+   "label": "最大视距",
+   "type": "number",
+   "description": "客户端可请求的最大视距，对内存和帧率影响很大。",
+   "restart_required": true,
+   "advanced": false,
+   "min": 6,
+   "max": 12
+  },
+  {
+   "key": "MaxQueuedMeshLayers",
+   "group": "zombie",
+   "label": "网格队列上限",
+   "type": "number",
+   "description": "生成区块时允许排队的网格层数，降低可省内存但会拖慢生成。",
+   "restart_required": true,
+   "advanced": true,
+   "min": 100,
+   "max": 10000
+  },
+  {
+   "key": "EACEnabled",
+   "group": "permission",
+   "label": "启用 EasyAntiCheat",
+   "type": "bool",
+   "description": "关闭后客户端可以不装 EAC 加入，但失去反作弊。",
+   "restart_required": true,
+   "advanced": false
+  },
+  {
+   "key": "ServerAllowCrossplay",
+   "group": "permission",
+   "label": "启用跨平台",
+   "type": "bool",
+   "description": "开启后服务器只会在未忽略制裁的情况下可被搜索和加入。",
+   "restart_required": true,
+   "advanced": false
+  },
+  {
+   "key": "IgnoreEOSSanctions",
+   "group": "permission",
+   "label": "忽略 EOS 制裁",
+   "type": "bool",
+   "description": "允许被 EOS 制裁的账号加入。",
+   "restart_required": true,
+   "advanced": true
+  },
+  {
+   "key": "HideCommandExecutionLog",
+   "group": "permission",
+   "label": "命令日志隐藏",
+   "type": "enum",
+   "description": "控制指令执行日志对哪些通道可见。",
+   "restart_required": true,
+   "advanced": false,
+   "options": [
+    {
+     "value": "0",
+     "label": "全部记录"
+    },
+    {
+     "value": "1",
+     "label": "仅对 Telnet/面板隐藏"
+    },
+    {
+     "value": "2",
+     "label": "同时对远程客户端隐藏"
+    },
+    {
+     "value": "3",
+     "label": "全部隐藏"
+    }
+   ]
+  },
+  {
+   "key": "TwitchServerPermission",
+   "group": "permission",
+   "label": "Twitch 权限等级",
+   "type": "number",
+   "description": "使用 Twitch 集成所需的权限等级。",
+   "restart_required": true,
+   "advanced": true,
+   "min": 0,
+   "max": 1000
+  },
+  {
+   "key": "TwitchBloodMoonAllowed",
+   "group": "permission",
+   "label": "血月允许 Twitch 事件",
+   "type": "bool",
+   "description": "血月期间允许 Twitch 互动，可能因额外刷怪导致卡顿。",
+   "restart_required": true,
+   "advanced": true
+  }
+ ]
+}
